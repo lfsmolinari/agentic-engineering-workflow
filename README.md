@@ -118,6 +118,16 @@ cp -r src/prompts/* ~/.config/Code/User/prompts/
 
 After installing, open VS Code Copilot Chat and run `/init-sdd` to bootstrap your repo.
 
+### Using with Codex
+
+Codex works a little differently from Copilot:
+
+- There is no direct equivalent of Copilot `.prompt.md` slash commands, so `/init-sdd` should be treated as Copilot-only
+- Use the reusable skill at `src/skills/init-sdd/SKILL.md` for the same bootstrap workflow in Codex
+- When working with the specialist flows, explicitly invoke the agent you want, such as `@Strategist` or `@Orchestrator`
+
+For setup steps and UX differences, see [docs/codex.md](docs/codex.md).
+
 ## Getting Started
 
 Pick the path that fits your role:
@@ -160,16 +170,24 @@ This repo contains the framework source. After installation, your target repo wi
 src/
 ├── .github/
 │   ├── agents/                          # 7 agent definitions
-│   │   ├── orchestrator.agent.md        # Refines input, routes to specialists
+│   │   ├── orchestrator.agent.md        # Copilot agent definition
+│   │   ├── orchestrator.agent.toml      # TOML variant for non-Copilot runtimes
 │   │   ├── strategist.agent.md          # Product thinking companion, owns constitution
+│   │   ├── strategist.agent.toml        # TOML variant for non-Copilot runtimes
 │   │   ├── architect.agent.md           # Specs, plans, and task breakdowns
+│   │   ├── architect.agent.toml         # TOML variant for non-Copilot runtimes
 │   │   ├── coder.agent.md               # Focused implementation
+│   │   ├── coder.agent.toml             # TOML variant for non-Copilot runtimes
 │   │   ├── pr-reviewer.agent.md         # Spec-traced code review
+│   │   ├── pr-reviewer.agent.toml       # TOML variant for non-Copilot runtimes
 │   │   ├── qa.agent.md                  # Quality assurance validation
-│   │   └── security.agent.md            # Security review and threat modeling
+│   │   ├── qa.agent.toml                # TOML variant for non-Copilot runtimes
+│   │   ├── security.agent.md            # Security review and threat modeling
+│   │   └── security.agent.toml          # TOML variant for non-Copilot runtimes
 │   ├── prompts/                         # Slash commands
 │   │   └── init-sdd.prompt.md           # /init-sdd — bootstraps constitution + first epic
 │   ├── skills/                          # Reusable knowledge modules
+│   │   ├── init-sdd/                    # Tool-agnostic SDD bootstrap skill
 │   │   ├── architecture-principles/     # Layering, boundaries, design
 │   │   ├── coding-principles/           # Code quality standards
 │   │   ├── spec-generation/             # How to write good specs
